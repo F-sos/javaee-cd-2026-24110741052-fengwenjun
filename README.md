@@ -6,7 +6,7 @@
 
 ## GitHub 仓库
 
-- https://github.com/F-sos/textbook-market
+- https://github.com/F-sos/javaee-cd-2026-24110741052-fengwenjun
 
 ## 技术栈
 
