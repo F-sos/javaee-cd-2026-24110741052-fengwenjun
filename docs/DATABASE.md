@@ -505,3 +505,48 @@ GROUP BY c.id, c.name ORDER BY cnt DESC;
 mysql -uroot -p < C:\Users\lenovo\textbook-market\sql\init.sql
 ```
 或在 MySQL Workbench / Navicat 中执行 `sql/init.sql` 整个脚本（含 `CREATE DATABASE IF NOT EXISTS`）。
+
+
+## 7. 索引设计
+
+| 表 | 索引 | 字段 | 类型 | 用途 |
+|---|---|---|---|---|
+| user | uk_username | username | UNIQUE | 登录账号唯一、登录查询 |
+| user | uk_student_no | student_no | UNIQUE | 学号唯一校验 |
+| user | idx_role | role | INDEX | 按角色筛选用户 |
+| user | idx_status | status | INDEX | 按账号状态筛选 |
+| user | idx_college | college | INDEX | 按学院统计/筛选 |
+| category | uk_category_name | name | UNIQUE | 类别名唯一 |
+| category | idx_type | type | INDEX | 按大类筛选 |
+| category | idx_sort | sort_order | INDEX | 分类排序 |
+| textbook | idx_seller | seller_id | INDEX | 查询我的发布/卖家教材 |
+| textbook | idx_category | category_id | INDEX | 按分类筛选教材 |
+| textbook | idx_title | title | INDEX | 标题关键词检索辅助 |
+| textbook | idx_isbn | isbn | INDEX | ISBN 查询 |
+| textbook | idx_price | price | INDEX | 价格区间/排序 |
+| textbook | idx_course | course_name | INDEX | 按课程名筛选 |
+| textbook | idx_college | college | INDEX | 按学院筛选 |
+| textbook | idx_audit_status | audit_status | INDEX | 前台已上架筛选、后台待审核筛选 |
+| textbook | idx_created_at | created_at | INDEX | 最新发布排序 |
+| textbook_image | idx_textbook | textbook_id | INDEX | 按教材加载图片 |
+| orders | uk_order_no | order_no | UNIQUE | 订单号唯一查询 |
+| orders | idx_buyer | buyer_id | INDEX | 我的购买订单 |
+| orders | idx_seller | seller_id | INDEX | 我的卖出订单 |
+| orders | idx_textbook | textbook_id | INDEX | 按教材查订单 |
+| orders | idx_status | status | INDEX | 按状态筛选订单 |
+| orders | idx_created_at | created_at | INDEX | 按时间排序 |
+| review | uk_order_reviewer | order_id, reviewer_id | UNIQUE | 一单一评约束 |
+| review | idx_textbook | textbook_id | INDEX | 教材评价聚合 |
+| review | idx_reviewer | reviewer_id | INDEX | 我发出的评价 |
+| review | idx_reviewee | reviewee_id | INDEX | 我收到的评价 |
+| favorite | uk_user_book | user_id, textbook_id | UNIQUE | 防止重复收藏 |
+| favorite | idx_fav_textbook | textbook_id | INDEX | 统计教材收藏数 |
+| message | idx_receiver_read | receiver_id, is_read | INDEX | 未读消息查询 |
+| message | idx_created_at | created_at | INDEX | 消息时间排序 |
+| report | idx_status | status | INDEX | 后台待处理举报 |
+| report | idx_reporter | reporter_id | INDEX | 我的举报记录 |
+| report | idx_target | target_type, target_id | INDEX | 按对象定位举报 |
+| admin_log | idx_admin | admin_id | INDEX | 按管理员查询日志 |
+| admin_log | idx_action | action | INDEX | 按操作类型审计 |
+
+说明：以上索引与 `sql/init.sql` 保持一致，覆盖登录唯一性校验、教材筛选排序、订单查询、评价聚合、消息未读、举报处理和后台审计等高频场景；金额/长文本字段不单独建索引。

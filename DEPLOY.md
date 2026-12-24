@@ -81,6 +81,6 @@ mvn spring-boot:run
 本项目当前实现基于 Spring Boot 3.2.0 + Thymeleaf + MyBatis-Plus，部署形态为可执行Jar；实验报告中如涉及JavaEE8/Tomcat9作业要求，将以“实际项目如实记录并说明差异”的方式注明。
 
 ## 9. GitHub仓库
-- 仓库地址：https://github.com/F-sos/textbook-market
+- 仓库地址：https://github.com/F-sos/javaee-cd-2026-24110741052-fengwenjun
 - 分支：main
 

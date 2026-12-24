@@ -69,55 +69,20 @@ textbook-market-1.0.0/
 
 ## 快速开始
 
-### 1. 环境准备
-
-- JDK 21
-- Maven 3.9+
-- MySQL 8.0
-
-### 2. 初始化数据库
-
 ```powershell
+# 1. 初始化数据库（默认 root/6666，按本机环境修改）
 mysql -uroot -p6666 < sql\init.sql
-```
 
-如本机MySQL密码不同，请修改 `src/main/resources/application.yml`：
-
-```yaml
-spring:
-  datasource:
-    username: root
-    password: 你的密码
-```
-
-### 3. 启动项目
-
-```powershell
-# 方式1：Maven
+# 2. 启动
 mvn spring-boot:run
-
-# 方式2：打包运行
-mvn clean package -DskipTests
-java -jar target\textbook-market.jar
-
-# 方式3：Windows脚本
-.\start.bat
 ```
 
-访问：http://localhost:8080
-
-## 演示账号
-
-| 角色 | 账号 | 密码 |
-|---|---|---|
-| 管理员 | admin | admin123 |
-| 学生 | 2021001 | 123456 |
-
-> 账号来自 `sql/init.sql` 种子数据，仅用于本地/课程演示。
+访问：http://localhost:8080  
+演示账号：`admin / admin123`，`2021001 / 123456`（来自 `sql/init.sql`）
 
 ## 部署说明
 
-详细部署、验证和故障排查见 [DEPLOY.md](./DEPLOY.md)。
+环境准备、配置修改、打包/脚本启动、访问验证和故障排查见 [DEPLOY.md](./DEPLOY.md)。
 
 ## 课程实验说明
 
