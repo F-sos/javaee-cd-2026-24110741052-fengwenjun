@@ -28,7 +28,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/books/*/edit",
             "/books/*/shelf",
             "/books/*/delete",
-            "/books/*/favorite"
+            "/books/*/favorite",
+            "/admin/**"
     };
 
     private final FileStorageProperties fileStorageProperties;
